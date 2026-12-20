@@ -1,3 +1,5 @@
+# AHK Version
+
 [NEW] alternative (works even with Smart App Control enabled): `SquareCorners.ahk`
 
 Requires [AutoHotkey v2.0](https://www.autohotkey.com/) (latest version). Can be added to autostart through Registry:
@@ -13,6 +15,8 @@ Register-ScheduledTask -TaskName "SquareCornersBackground AHK" -Action (New-Sche
 ```
 
 ---
+
+# EXE Version
 
 is a simple active .exe process running in background to disable the rounded corners in Windows 11
 
@@ -71,7 +75,7 @@ if not work can try reload DWM (Desktop Window Manager) using PS: `Stop-Process 
 ```
 icacls "C:\Program Files\SquareCorners" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-32-545:(OI)(CI)RX"
 
-Register-ScheduledTask -TaskName "SquareCornersBackground PS" -Action (New-ScheduledTaskAction -Execute "C:\Program Files\SquareCorners\SquareCorners.exe") -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId "Builtin\Administrators" -RunLevel Highest) -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0) -Force
+Register-ScheduledTask -TaskName "SquareCornersBackground EXE" -Action (New-ScheduledTaskAction -Execute "C:\Program Files\SquareCorners\SquareCorners.exe") -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId "Builtin\Administrators" -RunLevel Highest) -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0) -Force
 ```
 
 ---
