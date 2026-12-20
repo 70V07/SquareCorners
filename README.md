@@ -19,6 +19,8 @@ before launching the process need forcing File Explorer to run in a separate pro
 ⚠️ *without this tweak the SquareCorners not work on File Explorer...  
 this why this way forces it to use a legacy rendering model that responds better to DWM commands*
 
+⚠️ if you use Windows Security SmartApp the executable doesent work
+
 ---
 
 # 🪲 KNOWN ISSUES
