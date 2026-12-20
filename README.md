@@ -1,4 +1,4 @@
-# AHK Version
+# AHK Version (`SquareCorners_AHK_v2.2.zip` in RELASE)
 
 [NEW] alternative (works even with Smart App Control enabled): `SquareCorners.ahk`
 
@@ -16,7 +16,7 @@ Register-ScheduledTask -TaskName "SquareCornersBackground AHK" -Action (New-Sche
 
 ---
 
-# EXE Version
+# EXE Version (`SquareCorners_EXE_v2.2.zip` in RELASE)
 
 is a simple active .exe process running in background to disable the rounded corners in Windows 11
 
