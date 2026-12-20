@@ -7,7 +7,7 @@ Requires [AutoHotkey v2.0](https://www.autohotkey.com/) (latest version). Can be
 Set-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'SquareCorners' -Value '"C:\<your-chosen-path>\SquareCorners.ahk"' -Type String
 ```
 
-👉 To also work on elevated windows (apps running as administrator), put `SquareCorners.ahk` in `C:\Program Files\SquareCorners` and use these commands to set up privileges and create the task:
+👉 To make it work even on elevated windows (applications running as administrator), place `SquareCorners.ahk` in `C:\Program Files\SquareCorners\` and use these commands to set privileges and create the task:
 ```
 icacls "C:\Program Files\SquareCorners" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-32-545:(OI)(CI)RX"
 
@@ -75,7 +75,7 @@ if not work can try reload DWM (Desktop Window Manager) using PS: `Stop-Process 
 ```
 icacls "C:\Program Files\SquareCorners" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-32-545:(OI)(CI)RX"
 
-Register-ScheduledTask -TaskName "SquareCornersBackground EXE" -Action (New-ScheduledTaskAction -Execute "C:\Program Files\SquareCorners\SquareCorners.exe") -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId "Builtin\Administrators" -RunLevel Highest) -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0) -Force
+Register-ScheduledTask -TaskName "SquareCornersBackground" -Action (New-ScheduledTaskAction -Execute "C:\Program Files\SquareCorners\SquareCorners.exe") -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId "Builtin\Administrators" -RunLevel Highest) -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0) -Force
 ```
 
 ---
