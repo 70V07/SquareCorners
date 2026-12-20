@@ -49,6 +49,13 @@ if not work can try reload DWM (Desktop Window Manager) using PS: `Stop-Process 
 
 ℹ️ *any window-app already opened before SC start may need to be restarted*
 
+⚠️ If you want MORE SECURITY (like paranoid about "privilege escalation persistente") put the `.exe` in `C:\Program Files\SquareCorners` and use this commands to setup privileges and create task:
+```
+icacls "C:\Program Files\SquareCorners" /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-32-545:(OI)(CI)RX"
+
+Register-ScheduledTask -TaskName "SquareCornersBackground" -Action (New-ScheduledTaskAction -Execute "C:\Program Files\SquareCorners\SquareCorners.exe") -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId "Builtin\Administrators" -RunLevel Highest) -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0) -Force
+```
+
 ---
 
 # ⚙️ HOW TO EXCLUDE SPECIFIC PROCESSES
