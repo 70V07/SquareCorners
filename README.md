@@ -1,3 +1,13 @@
+
+NEW alternative (work even Windows Security SmartApp enabled): `SquareCorners.ahk`
+
+need [AutoHotKey v2.0](https://www.autohotkey.com/) (latest version) installed, can be added in autostart throught Registry:
+```
+Set-ItemProperty -LiteralPath $p -Name 'SquareCorners' -Value '"C:\<your-chosen-path>\SquareCorner.ahk"' -Type String
+```
+
+---
+
 is a simple active .exe process running in background to disable the rounded corners in Windows 11
 
 tested on **Windows 11 Pro 25H2 build 26200.7623**
